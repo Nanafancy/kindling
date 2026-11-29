@@ -141,6 +141,22 @@ if (quote.sponsored) {
   final result = await kindling.submit(campaignId: 1, signedXdr: xdr);
   print('Confirmed: ${result.hash}');
 }
+
+kindling.close();
+```
+
+The SDK sends `Authorization: Bearer <apiKey>` and JSON requests to
+`POST /sponsor/quote` and `POST /sponsor/submit`, with `campaignId` and
+`signedXdr` fields. Quote responses include a boolean `sponsored` field;
+successful submit responses include the transaction `hash`. Call `close()` when
+the client is no longer needed.
+
+Run the SDK unit tests with:
+
+```bash
+cd sdk-dart
+dart pub get
+dart test
 ```
 
 ## Backend API (summary)
@@ -181,7 +197,10 @@ cd backend && npm install && npx prisma migrate dev && npm run dev
 cd ../frontend && npm install && npm run dev
 
 # 6. (Optional) Run the Flutter demo
-cd ../sdk-dart/example && flutter pub get && flutter run
+cd ../sdk-dart/example
+flutter create --platforms=android,ios,web .
+flutter pub get
+flutter run
 ```
 
 ## Roadmap
@@ -190,7 +209,7 @@ cd ../sdk-dart/example && flutter pub get && flutter run
 - [ ] Usage ledger and relayer allowance
 - [ ] Express relayer with fee-bump submission
 - [ ] React sponsor dashboard
-- [ ] Dart / Flutter SDK
+- [x] Dart / Flutter SDK
 - [ ] Sponsored reserves for account and trustline creation
 - [ ] Attestation-based eligibility
 - [ ] TypeScript SDK for web dapps
