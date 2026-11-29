@@ -10,3 +10,11 @@ count.txt
 .env
 playwright-report
 test-results
+sdk-dart/.dart_tool/
+sdk-dart/.packages
+sdk-dart/pubspec.lock
+sdk-dart/example/.dart_tool/
+sdk-dart/example/.flutter-plugins
+sdk-dart/example/.flutter-plugins-dependencies
+sdk-dart/example/.packages
+sdk-dart/example/build/
